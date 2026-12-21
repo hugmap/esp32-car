@@ -1,0 +1,25 @@
+# ESP-IDF generates these on each development machine.
+/build/
+/build_*/
+/managed_components/
+/sdkconfig
+/sdkconfig.*
+!/sdkconfig.defaults
+!/sdkconfig.defaults.esp32c3
+/main/assets/lang_config.h
+/main/mmap_generate_*.h
+*.bin
+*.elf
+*.map
+*.log
+__pycache__/
+*.pyc
+# Local files
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+/backup/
+/hardware/
+/work/

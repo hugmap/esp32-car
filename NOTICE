@@ -1,0 +1,64 @@
+# 小智语音小车 · ESP32-C3　来源与许可声明
+
+本项目由创客老龙维护，板型标识为 `qebabe-xiaoche-c3`。固件整体采用 GNU General Public License v3.0，完整条款见根目录的 `LICENSE`。
+
+## 一、项目来源与修改说明
+
+直接上游为 [mohutubiao/ZHINENG-xiaoche-C3MINI](https://github.com/mohutubiao/ZHINENG-xiaoche-C3MINI)，采用 GPL-3.0，提供小车动作控制、网页遥控、显示和测距等实现。其语音助手框架来自 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)。
+
+2026-12-21，创客老龙整理并发布 [hugmap/esp32-car](https://github.com/hugmap/esp32-car) 的 ESP32-C3 4MB 直驱版源码。本版适配 ES8311 + NS4150B 音频模块，调整录放音引脚、共享 I²C 总线和音频休眠唤醒逻辑，提供可选的硬件诊断，默认关闭开机音频自检。同时整理单板型构建配置、分区、说明和首页图片。
+
+原始语音框架采用 MIT 许可，原版权与许可声明保留如下。
+
+```
+MIT License
+
+Copyright (c) 2025 Shenzhen Xinzhi Future Technology Co., Ltd.
+Copyright (c) 2025 Project Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## 二、第三方组件
+
+下列组件保留各自的许可和版权声明。包含 RoboEyes 的本项目固件整体按 GPL-3.0 分发。
+
+| 组件 | 来源或位置 | 许可 |
+| --- | --- | --- |
+| FluxGarage RoboEyes，Dennis Hoelscher | `main/third_party/roboeyes/`，OLED 表情动画 | GPL-3.0 或更新版本，见源文件头及随附许可 |
+| Adafruit GFX，Adafruit Industries | 保留上游的 `main/third_party/adafruit_gfx/license.txt` 声明 | BSD |
+| gifdec | 保留 `main/display/lvgl_display/gif/LICENSE.txt` 声明 | Public Domain |
+| LVGL | 由 ESP-IDF 组件管理器下载 | MIT |
+| ESP-IDF | Espressif 开发框架 | Apache-2.0 |
+
+其他构建依赖详见 `main/idf_component.yml` 和 `dependencies.lock`，具体许可见各组件随附的文件。
+
+## 三、素材来源
+
+- 提示音和欢迎语位于 `main/assets/locales/`、`main/assets/common/`，沿用直接上游提供的素材。上游说明其中可能包含语音合成生成的音频。第三方 TTS 服务的再分发条款尚待逐项确认。
+- 字体由 78/xiaozhi-fonts 组件提供。按上游声明，font_puhui_basic 系列源自思源黑体（Source Han Sans），font_awesome 系列源自 Font Awesome，相关字体许可为 SIL Open Font License 1.1。
+- 上游声明列出的 [Twemoji](https://github.com/twitter/twemoji) 表情图集采用 CC BY 4.0。本版默认资源包未启用 Twemoji 图集。
+- README 宣传图基于创客老龙提供的实车照片制作，屏幕、线束与部分元件经过美化，接线请以引脚表为准。群聊分享码由创客老龙提供，用于介绍抖音「电子 DIY 资料分享」群。相关商标和标识归各自权利人所有。
+
+如发现素材来源或许可声明有遗漏，欢迎通过仓库 Issue 提供信息。
+
+## 四、免责
+
+本项目为爱好者项目，与乐鑫（Espressif）、小米或任何语音服务提供商无隶属关系。
+使用本项目造成的任何硬件损坏或数据损失，作者不承担责任。
